@@ -53,7 +53,7 @@ export async function handleCreateItem() {
 }
 
 export async function clearFilter() {
-  document.getElementById("filter-name").value = "-- ทั้งหมด --";
+  document.getElementById("filter-name").value = "ทั้งหมด";
   document.getElementById("lower-price").value = "";
   document.getElementById("upper-price").value = "";
 }

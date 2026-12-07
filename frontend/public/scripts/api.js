@@ -33,20 +33,35 @@ export async function deleteItem(id) {
 }
 
 export async function filterItems(filterName, lowerPrice, upperPrice) {
-  // TODO3: implement this function
-  // You may need to understand handleFilterItem() function in ./table.js before implementing this function.
-  return /* return the filted items */;
+  const items = await fetch(`${BACKEND_URL}/items/filter`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name: filterName, lowerPrice, upperPrice }),
+  }).then((r) => r.json());
+
+  return items;
 }
 
 export async function getMembers() {
-  // TODO4: implement this function
-  return /* return all members */;
+  const members = await fetch(`${BACKEND_URL}/members`).then((r) => r.json());
+
+  return members;
 }
 
 export async function createMember(member) {
-  // TODO4: implement this function
+  await fetch(`${BACKEND_URL}/members`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(member),
+  });
 }
 
-export async function deleteMember(id, item) {
-  // TODO4: implement this function
+export async function deleteMember(id) {
+  await fetch(`${BACKEND_URL}/members/${id}`, {
+    method: "DELETE",
+  });
 }

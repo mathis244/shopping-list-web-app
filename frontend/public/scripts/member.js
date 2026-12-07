@@ -1,5 +1,4 @@
 import { createMember, deleteMember, getMembers } from "./api.js";
-import { MEMBERS } from "./config.js";
 import { fetchAndDrawTable } from "./table.js";
 
 export async function populateMembers() {
@@ -11,8 +10,7 @@ export async function populateMembers() {
   nameSelect.innerHTML = '<option value="0">-- เลือกผู้ฝากซื้อ --</option>';
   filterSelect.innerHTML = '<option value="ทั้งหมด">-- ทั้งหมด --</option>';
 
-  // TODO4: you may have to change from MEMBERS to something while doing the outstanding part.
-  const members = MEMBERS;
+  const members = await getMembers();
 
   members.forEach((member) => {
     const li = document.createElement("li");
@@ -40,6 +38,7 @@ export async function populateMembers() {
 
 export async function handleCreateMember() {
   const nameToAdd = document.getElementById("member-name-to-add");
+  if (!nameToAdd.value.trim()) return;
 
   await createMember({ name: nameToAdd.value });
   await fetchAndDrawTable();
